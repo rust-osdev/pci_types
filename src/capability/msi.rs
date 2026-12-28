@@ -103,14 +103,14 @@ impl MsiCapability {
     /// the second will be used.
     pub fn set_multiple_message_enable(&self, data: MultipleMessageSupport, access: impl ConfigRegionAccess) {
         let mut reg = unsafe { access.read(self.address.address, self.address.offset) };
-        reg.set_bits(4..7, (data.min(self.multiple_message_capable)) as u32);
+        reg.set_bits(20..23, (data.min(self.multiple_message_capable)) as u32);
         unsafe { access.write(self.address.address, self.address.offset, reg) };
     }
 
     /// Return how many interrupts the device is using
     pub fn multiple_message_enable(&self, access: impl ConfigRegionAccess) -> MultipleMessageSupport {
         let reg = unsafe { access.read(self.address.address, self.address.offset) };
-        MultipleMessageSupport::try_from(reg.get_bits(4..7) as u8).unwrap_or(MultipleMessageSupport::Int1)
+        MultipleMessageSupport::try_from(reg.get_bits(20..23) as u8).unwrap_or(MultipleMessageSupport::Int1)
     }
 
     /// Set the memory address that will be written to when the interrupt fires, and the data that
