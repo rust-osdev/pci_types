@@ -141,6 +141,7 @@ pub enum DeviceType {
     IpmiController,
     SercosController,
     CanBusController,
+    OtherSerialBusController,
 
     /*
      * Base Class 0x0d - Wireless Controllers
@@ -281,6 +282,7 @@ impl From<(BaseClass, SubClass)> for DeviceType {
             (0x0c, 0x07) => DeviceType::IpmiController,
             (0x0c, 0x08) => DeviceType::SercosController,
             (0x0c, 0x09) => DeviceType::CanBusController,
+            (0x0c, 0x80) => DeviceType::OtherSerialBusController,
 
             (0x0d, 0x00) => DeviceType::IrdaController,
             (0x0d, 0x01) => DeviceType::ConsumerIrController,
